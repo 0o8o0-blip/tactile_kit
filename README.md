@@ -121,7 +121,7 @@ tactile_kit/
 
 ## Grip cycle
 
-![Grip cycle](docs/grip_cycle.gif)
+![Grip cycle](grip_cycle.gif)
 
 10-second capture showing normal force, shear, grip score, and state flags during a grip-release cycle. Note the positive normal spike on contact versus the negative dip on empty close.
 

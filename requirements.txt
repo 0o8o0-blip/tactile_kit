@@ -1,0 +1,6 @@
+pyserial>=3.5
+matplotlib>=3.5
+numpy>=1.21
+
+# Optional — only needed for video capture (test/capture_grip.py)
+# opencv-python>=4.5

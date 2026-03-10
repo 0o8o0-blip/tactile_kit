@@ -1,0 +1,21 @@
+# Build artifacts
+.pio/
+__pycache__/
+*.pyc
+*.o
+*.a
+*.elf
+
+# Keep hex for quick uploads
+!firmware/**/*.hex
+
+# Generated meshes (regenerate from .scad sources)
+*.stl
+
+# Session data
+sessions/
+
+# IDE
+.vscode/
+.idea/
+*.mp4

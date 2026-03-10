@@ -4,6 +4,8 @@ A robot-agnostic tactile sensor for grippers. Two TMAG5273 Hall-effect sensors o
 
 Works with most grippers — just tape it on.
 
+![Grip cycle](grip_cycle.gif)
+
 ## How it works
 
 Each finger pad has a small magnet embedded in a flexible TPU dome, positioned above a TMAG5273 3-axis Hall-effect sensor. When force is applied to the pad, the dome deflects and the magnetic field changes. The sensor measures this on three axes — Z (normal to the pad surface) gives normal force, while X and Y give shear.

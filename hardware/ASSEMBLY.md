@@ -5,7 +5,7 @@
 | Qty | Part | Specification | Notes |
 |-----|------|---------------|-------|
 | 1 | Teensy 4.1 | With headers soldered | Main controller, dual I2C buses |
-| 2 | TMAG5273 breakout board | I2C address 0x22 | 3-axis Hall-effect sensor |
+| 2 | TMAG5273 breakout board | I2C address 0x22 | [SparkFun SEN-23880](https://www.sparkfun.com/products/23880) — no custom PCB needed |
 | 2 | Disc magnet | N35, 5mm dia x 1mm thick | Embedded in TPU dome |
 | 2 | Flexure dome | TPU (Ultrasint TPU01), MJF printed | `flexture_dome_1mm.scad` |
 | 2 | Magnet cap | PA12 nylon, MJF printed | `cap.scad` |

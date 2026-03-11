@@ -91,7 +91,7 @@ See [hardware/ASSEMBLY.md](hardware/ASSEMBLY.md) for BOM, print settings, and as
 ### Components
 
 - **Teensy 4.1** — dual I2C buses, one per sensor
-- **2x TMAG5273** Hall-effect sensor breakout boards (I2C address 0x22)
+- **2x TMAG5273** Hall-effect sensor breakout boards ([SparkFun SEN-23880](https://www.sparkfun.com/products/23880)) — no custom PCB needed
 - **2x 3mm disc magnets** — embedded in TPU domes
 - **TPU flexure dome** — 1mm wall thickness, MJF or FDM printed
 - **PA12 nylon cap** — rigid magnet holder, MJF printed

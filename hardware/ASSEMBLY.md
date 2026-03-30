@@ -4,7 +4,7 @@
 
 | Qty | Part | Specification | Notes |
 |-----|------|---------------|-------|
-| 1 | Teensy 4.1 | With headers soldered | Main controller, dual I2C buses |
+| 1 | Teensy 4.1 or Raspberry Pi Pico | With headers soldered | Main controller, dual I2C buses |
 | 2 | TMAG5273 breakout board | I2C address 0x22 | [SparkFun SEN-23880](https://www.sparkfun.com/products/23880) — no custom PCB needed |
 | 2 | Disc magnet | N35, 5mm dia x 1mm thick | Embedded in TPU dome |
 | 2 | Flexure dome | TPU (Ultrasint TPU01), MJF printed | `flexture_dome_1mm.scad` |
@@ -52,18 +52,33 @@ Each TMAG5273 breakout board mounts to the gripper finger, directly below where 
 
 **Placement**: Center the sensor under the magnet. The closer the sensor is to the magnet, the stronger the signal. 2-4mm air gap between sensor IC and magnet is typical.
 
-### 4. Wire sensors to Teensy
-
-| Signal | Left sensor | Right sensor |
-|--------|-------------|--------------|
-| SDA | Teensy pin 18 | Teensy pin 17 |
-| SCL | Teensy pin 19 | Teensy pin 16 |
-| 3.3V | Teensy 3.3V | Teensy 3.3V |
-| GND | Teensy GND | Teensy GND |
+### 4. Wire sensors to your board
 
 Each sensor is on its own I2C bus (Wire and Wire1). This avoids address conflicts since both TMAG5273 boards ship with the same default address (0x22).
 
-No pull-up resistors needed — the Teensy 4.1 has internal pull-ups and the TMAG5273 breakout boards typically include them as well.
+**Teensy 4.1:**
+
+| Signal | Left sensor | Right sensor |
+|--------|-------------|--------------|
+| SDA | Pin 18 | Pin 17 |
+| SCL | Pin 19 | Pin 16 |
+| 3.3V | 3.3V | 3.3V |
+| GND | GND | GND |
+
+**Raspberry Pi Pico:**
+
+| Signal | Left sensor | Right sensor |
+|--------|-------------|--------------|
+| SDA | GP4 (pin 6) | GP6 (pin 9) |
+| SCL | GP5 (pin 7) | GP7 (pin 10) |
+| 3.3V | GP2 (pin 4) | GP3 (pin 5) |
+| GND | GND (pin 3) | GND (pin 8) |
+
+Each sensor is powered from its own GPIO pin (GP2, GP3). The firmware sets these HIGH at boot with a staggered delay to avoid inrush current. Do not use the 3V3(OUT) pin — using separate GPIOs allows one Dupont wire per connection without splicing.
+
+**Qwiic wire colors:** Black = GND, Red = 3.3V, Blue = SDA, Yellow = SCL.
+
+No pull-up resistors needed — the TMAG5273 breakout boards include them.
 
 ### 5. Mount domes on gripper
 
@@ -71,7 +86,7 @@ Tape each dome onto the gripper finger pad. The dome is not gripper-specific —
 
 ### 6. Verify
 
-1. Connect the Teensy via USB
+1. Connect the board via USB
 2. Open a serial monitor at 1 Mbaud
 3. You should see CSV data streaming: `teensy_us,lx,ly,lz,rx,ry,rz`
 4. Press on each dome — the Z values (lz, rz) should change significantly (50+ counts)
